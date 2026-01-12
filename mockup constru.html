@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construcab Mockups (Alineado Fases 1–3)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    .phone-frame {
+      width: 375px;
+      height: 750px;
+      border: 12px solid #1e293b;
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      background-color: #f1f5f9;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+    }
+    .notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 25px;
+      background-color: #1e293b;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      z-index: 50;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+
+<body class="bg-slate-200 min-h-screen font-sans">
+  <div class="flex flex-wrap justify-center items-start gap-10 p-10">
+
+    <!-- VISTA 1: DASHBOARD / HOME -->
+    <div class="flex flex-col items-center">
+      <h2 class="text-slate-700 font-bold mb-4 text-lg">Vista 1: Control Offline (Alineado)</h2>
+
+      <div class="phone-frame flex flex-col">
+        <div class="notch"></div>
+
+        <!-- Header -->
+        <div class="bg-slate-900 text-white pt-10 pb-4 px-6">
+          <div class="flex justify-between items-center">
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400 uppercase tracking-wide">Obra Activa</p>
+
+              <!-- Project Selector -->
+              <div class="mt-1 flex items-center gap-2">
+                <i class="fa-solid fa-helmet-safety text-orange-400"></i>
+                <select id="projectSelectA"
+                        class="bg-slate-800 text-white text-sm font-bold rounded-lg px-3 py-2 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-400 max-w-[245px]">
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end gap-2">
+              <div class="h-9 w-9 rounded-full bg-cyan-500 border-2 border-slate-800 flex items-center justify-center text-xs font-bold text-white shadow-lg">
+                JD
+              </div>
+
+              <!-- Sync Status Pill -->
+              <button id="syncPillBtn"
+                      class="text-[10px] font-bold uppercase tracking-wide px-3 py-1 rounded-full shadow-sm border border-slate-700 bg-slate-800 text-slate-200 flex items-center gap-2">
+                <span id="syncDot" class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="syncLabel">OK</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offline / Pending / Error Banner (Tri-State) -->
+        <div id="statusBanner"
+             class="px-4 py-2 text-xs flex items-center justify-center gap-2 shadow-md z-10">
+          <i id="statusIcon" class="fa-solid fa-circle-check"></i>
+          <span id="statusText" class="font-semibold uppercase tracking-wide">Todo sincronizado</span>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="p-6 grid grid-cols-2 gap-4">
+          <button id="btnQuickEntrada"
+                  class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col items-center gap-2 active:scale-95 transition hover:shadow-md cursor-pointer group">
+            <div class="bg-blue-50 text-blue-600 group-hover:bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-arrow-right-to-bracket text-lg"></i>
+            </div>
+            <span class="font-bold text-slate-700 text-sm">Entrada</span>
+          </button>
+
+          <button id="btnQuickSalida"
+                  class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col items-center gap-2 active:scale-95 transition hover:shadow-md cursor-pointer group">
+            <div class="bg-orange-50 text-orange-600 group-hover:bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-share-from-square text-lg"></i>
+            </div>
+            <span class="font-bold text-slate-700 text-sm">Salida</span>
+          </button>
+        </div>
+
+        <!-- Inventory List -->
+        <div class="px-6 flex-1 overflow-y-auto pb-4">
+          <div class="flex justify-between items-end mb-4">
+            <h3 class="font-bold text-slate-700 text-sm uppercase tracking-wide">Inventario Crítico (Demo)</h3>
+            <button class="text-xs text-cyan-600 font-bold hover:text-cyan-700">Ver todo</button>
+          </div>
+
+          <div id="criticalList" class="space-y-3"></div>
+
+          <div class="mt-6 p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-slate-800">Tip operativo</p>
+                <p class="text-xs text-slate-600 mt-1">
+                  “Salida” es consumo final (sin destino). Para mover material a frentes usa “Traspaso”.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bg-white border-t border-slate-200 p-3 pb-6 flex justify-around text-slate-400 relative z-20">
+          <button class="flex flex-col items-center gap-1 text-cyan-600 w-16">
+            <i class="fa-solid fa-box text-lg"></i>
+            <span class="text-[10px] font-medium">Inv.</span>
+          </button>
+          <button class="flex flex-col items-center gap-1 hover:text-slate-600 w-16 transition">
+            <i class="fa-solid fa-truck-moving text-lg"></i>
+            <span class="text-[10px] font-medium">Movs</span>
+          </button>
+          <button class="flex flex-col items-center gap-1 hover:text-slate-600 w-16 transition">
+            <i class="fa-solid fa-arrows-rotate text-lg"></i>
+            <span class="text-[10px] font-medium">Sync</span>
+          </button>
+          <button class="flex flex-col items-center gap-1 hover:text-slate-600 w-16 transition">
+            <i class="fa-solid fa-gear text-lg"></i>
+            <span class="text-[10px] font-medium">Ajustes</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISTA 2: MOVIMIENTOS (FORMULARIO) -->
+    <div class="flex flex-col items-center">
+      <h2 class="text-slate-700 font-bold mb-4 text-lg">Vista 2: Movimientos (Semántica Correcta)</h2>
+
+      <div class="phone-frame flex flex-col bg-slate-50">
+        <div class="notch"></div>
+
+        <!-- Header -->
+        <div class="bg-white text-slate-800 pt-10 pb-3 px-4 border-b flex items-center justify-between sticky top-0 z-20 shadow-sm">
+          <div class="flex items-center gap-3">
+            <button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition">
+              <i class="fa-solid fa-arrow-left text-slate-500"></i>
+            </button>
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase tracking-wide">Obra Activa</p>
+              <select id="projectSelectB"
+                      class="text-sm font-bold text-slate-800 border border-slate-200 rounded-lg px-2 py-1 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500 max-w-[220px]">
+              </select>
+            </div>
+          </div>
+
+          <!-- Sync mini -->
+          <button id="syncMiniBtn"
+                  class="text-[10px] font-bold uppercase tracking-wide px-3 py-1 rounded-full shadow-sm border border-slate-200 bg-slate-50 text-slate-700 flex items-center gap-2">
+            <span id="syncMiniDot" class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="syncMiniLabel">OK</span>
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="px-4 pt-4">
+          <div class="grid grid-cols-5 gap-2 bg-white border border-slate-200 rounded-xl p-2 shadow-sm">
+            <button class="tabBtn text-[10px] font-extrabold uppercase py-2 rounded-lg bg-blue-50 text-blue-700" data-type="IN">Entrada</button>
+            <button class="tabBtn text-[10px] font-extrabold uppercase py-2 rounded-lg hover:bg-slate-100 text-slate-700" data-type="OUT">Salida</button>
+            <button class="tabBtn text-[10px] font-extrabold uppercase py-2 rounded-lg hover:bg-slate-100 text-slate-700" data-type="TRANSFER">Traspaso</button>
+            <button class="tabBtn text-[10px] font-extrabold uppercase py-2 rounded-lg hover:bg-slate-100 text-slate-700" data-type="RETURN">Devol.</button>
+            <button class="tabBtn text-[10px] font-extrabold uppercase py-2 rounded-lg hover:bg-slate-100 text-slate-700" data-type="ADJUST">Ajuste</button>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between">
+            <p id="formTitle" class="font-bold text-slate-800">Nueva Entrada</p>
+            <p id="formRuleHint" class="text-xs text-slate-500">IN: solo Destino</p>
+          </div>
+        </div>
+
+        <!-- Form Content -->
+        <div class="p-6 flex-1 overflow-y-auto">
+
+          <!-- Material Selector -->
+          <div class="mb-5">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Material</label>
+            <select id="materialSelect"
+                    class="w-full p-4 border border-slate-300 rounded-xl bg-white shadow-sm cursor-pointer hover:border-cyan-400 transition focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            </select>
+
+            <!-- Stock info (from ORIGEN when aplica) -->
+            <div id="stockInfo"
+                 class="mt-2 text-xs font-medium ml-1 flex items-center gap-2 text-slate-600">
+              <i class="fa-solid fa-circle-info text-slate-400"></i>
+              <span id="stockText">Selecciona un movimiento y ubicación para ver stock.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-5">
+            <!-- Quantity -->
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Cantidad</label>
+
+              <!-- ADJUST +/- selector -->
+              <div id="adjustSignWrap" class="hidden mb-2">
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="btnAdjustMinus" class="py-2 rounded-lg border text-xs font-bold bg-white hover:bg-slate-50">
+                    - Disminuir
+                  </button>
+                  <button id="btnAdjustPlus" class="py-2 rounded-lg border text-xs font-bold bg-white hover:bg-slate-50">
+                    + Aumentar
+                  </button>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Ajuste requiere nota (auditoría).</p>
+              </div>
+
+              <div id="qtyWrap" class="flex items-center shadow-sm rounded-xl overflow-hidden border border-slate-300">
+                <button id="qtyMinus" class="bg-slate-50 hover:bg-slate-200 text-slate-600 w-12 h-12 flex items-center justify-center transition active:bg-slate-300">
+                  <i class="fa-solid fa-minus text-sm"></i>
+                </button>
+                <input id="qtyInput" type="number" value="1" min="1"
+                       class="w-full h-12 border-x border-slate-200 text-center font-bold text-lg text-slate-800 focus:outline-none">
+                <button id="qtyPlus" class="bg-slate-50 hover:bg-slate-200 text-slate-600 w-12 h-12 flex items-center justify-center transition active:bg-slate-300">
+                  <i class="fa-solid fa-plus text-sm"></i>
+                </button>
+              </div>
+
+              <!-- Guardrail -->
+              <div id="guardrail"
+                   class="hidden mt-2 text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Advertencia: Stock requerido mayor a disponible.</span>
+              </div>
+            </div>
+
+            <!-- ORIGEN -->
+            <div id="fromWrap" class="hidden">
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">
+                Origen <span class="text-red-500">*</span>
+              </label>
+              <select id="fromSelect"
+                      class="w-full h-12 border border-slate-300 rounded-xl bg-white flex items-center px-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              </select>
+              <p class="text-[11px] text-slate-500 mt-1">OUT/TRANSFER/RETURN/ADJUST usan Origen.</p>
+            </div>
+
+            <!-- DESTINO -->
+            <div id="toWrap">
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">
+                Destino <span id="toReqStar" class="text-red-500">*</span>
+              </label>
+              <select id="toSelect"
+                      class="w-full h-12 border border-slate-300 rounded-xl bg-white flex items-center px-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              </select>
+              <p id="toHint" class="text-[11px] text-slate-500 mt-1">IN/TRANSFER/RETURN requieren Destino.</p>
+            </div>
+          </div>
+
+          <!-- Evidence -->
+          <div class="mb-5">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">
+              Evidencia <span id="evidenceStar" class="text-slate-300">(opcional)</span>
+            </label>
+
+            <button id="evidenceBtn"
+                    class="w-full border-2 border-dashed border-cyan-400 bg-cyan-50 hover:bg-cyan-100 rounded-xl p-6 flex flex-col items-center justify-center text-cyan-600 gap-2 transition cursor-pointer group">
+              <div class="bg-white p-3 rounded-full shadow-sm group-hover:scale-110 transition">
+                <i class="fa-solid fa-camera text-xl"></i>
+              </div>
+              <span id="evidenceLabel" class="text-xs font-bold uppercase tracking-wide">Adjuntar Foto</span>
+              <span class="text-[11px] text-cyan-700">Demo: simula evidencia sin subir archivo.</span>
+            </button>
+
+            <p id="evidenceNote" class="text-[11px] text-slate-500 mt-2">
+              Recomendado para ajustes, consumos críticos o incidencias.
+            </p>
+          </div>
+
+          <!-- Notes -->
+          <div class="mb-2">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">
+              Notas Adicionales <span id="noteReqStar" class="text-slate-300">(opcional)</span>
+            </label>
+            <textarea id="notesInput"
+                      class="w-full border border-slate-300 rounded-xl p-3 text-sm h-24 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none resize-none shadow-sm"
+                      placeholder="Ej. Material para colado de mañana..."></textarea>
+
+            <div id="noteRequiredHint"
+                 class="hidden mt-2 text-xs font-bold text-orange-700 bg-orange-50 border border-orange-200 px-3 py-2 rounded-xl flex items-center gap-2">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Nota obligatoria en AJUSTE (auditoría).</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Action -->
+        <div class="p-6 bg-white border-t border-slate-100">
+          <button id="btnSubmit"
+                  class="w-full bg-slate-900 hover:bg-slate-800 text-white py-4 rounded-xl font-bold shadow-lg shadow-slate-300 flex justify-center items-center gap-3 active:scale-[0.98] transition">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span id="btnSubmitLabel">Registrar Entrada</span>
+          </button>
+
+          <p id="submitFeedback" class="mt-3 text-xs text-slate-500 text-center">
+            Demo: simula guardado y cambia estado (OK/Pendiente/Error) con el botón de arriba.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * Mockup funcional alineado a Construcab:
+     * - OUT: requiere ORIGEN, prohíbe DESTINO (consumo final)
+     * - IN: requiere DESTINO, prohíbe ORIGEN
+     * - TRANSFER/RETURN: requiere ambos (origen != destino)
+     * - ADJUST: requiere ORIGEN + NOTA + ajuste +/- (delta)
+     * - Guardrail: advierte si qty > stock en ORIGEN (cuando aplica)
+     * - Tri-state banner: OK (verde) / PENDIENTE (ámbar) / ERROR (rojo) + detecta offline
+     */
+
+    // ===== Demo Data =====
+    const PROJECTS = [
+      { id: "PROJ-RES-01", name: "Residencial Cabo Norte 🏗️" },
+      { id: "PROJ-TOR-01", name: "Torre Marina Vista 🏢" }
+    ];
+
+    const LOCATIONS = {
+      "PROJ-RES-01": [
+        { id: "LOC-BOD-01", name: "Bodega General", type: "BODEGA" },
+        { id: "LOC-FRE-01", name: "Frente 1", type: "FRENTE" },
+        { id: "LOC-FRE-02", name: "Frente 2", type: "FRENTE" },
+        { id: "LOC-TRA-01", name: "En tránsito", type: "TRANSITO" }
+      ],
+      "PROJ-TOR-01": [
+        { id: "LOC-BOD-10", name: "Bodega Torre", type: "BODEGA" },
+        { id: "LOC-FRE-10", name: "Piso 1", type: "FRENTE" },
+        { id: "LOC-FRE-11", name: "Piso 2", type: "FRENTE" }
+      ]
+    };
+
+    const MATERIALS = [
+      { sku: "MAT-CEM-01", name: "Cemento Gris Tolteca", unit: "Sacos 50kg", min: 20 },
+      { sku: "MAT-VAR-01", name: "Varilla 3/8\"", unit: "Piezas", min: 80 },
+      { sku: "MAT-MAL-01", name: "Malla Electrosoldada", unit: "Rollos", min: 10 },
+      { sku: "MAT-ARE-01", name: "Arena", unit: "m³", min: 12 },
+      { sku: "MAT-GRA-01", name: "Grava", unit: "m³", min: 10 }
+    ];
+
+    // Stock por (projectId -> locationId -> sku -> qty)
+    const STOCK = {
+      "PROJ-RES-01": {
+        "LOC-BOD-01": { "MAT-CEM-01": 12, "MAT-VAR-01": 145, "MAT-MAL-01": 45, "MAT-ARE-01": 18, "MAT-GRA-01": 14 },
+        "LOC-FRE-01": { "MAT-CEM-01": 5,  "MAT-VAR-01": 20,  "MAT-MAL-01": 8,  "MAT-ARE-01": 4,  "MAT-GRA-01": 2 },
+        "LOC-FRE-02": { "MAT-CEM-01": 0,  "MAT-VAR-01": 12,  "MAT-MAL-01": 0,  "MAT-ARE-01": 2,  "MAT-GRA-01": 3 },
+        "LOC-TRA-01": { "MAT-CEM-01": 2,  "MAT-VAR-01": 0,   "MAT-MAL-01": 1,  "MAT-ARE-01": 0,  "MAT-GRA-01": 0 }
+      },
+      "PROJ-TOR-01": {
+        "LOC-BOD-10": { "MAT-CEM-01": 60, "MAT-VAR-01": 90, "MAT-MAL-01": 10, "MAT-ARE-01": 9,  "MAT-GRA-01": 8 },
+        "LOC-FRE-10": { "MAT-CEM-01": 10, "MAT-VAR-01": 15, "MAT-MAL-01": 2,  "MAT-ARE-01": 0, "MAT-GRA-01": 1 },
+        "LOC-FRE-11": { "MAT-CEM-01": 0,  "MAT-VAR-01": 8,  "MAT-MAL-01": 0,  "MAT-ARE-01": 0, "MAT-GRA-01": 0 }
+      }
+    };
+
+    // ===== State =====
+    let currentProjectId = PROJECTS[0].id;
+    let movementType = "IN"; // IN | OUT | TRANSFER | RETURN | ADJUST
+    let adjustSign = -1; // -1 decrease, +1 increase
+    let syncState = "OK"; // OK | PENDING | ERROR
+
+    // ===== Elements =====
+    const projectSelectA = document.getElementById("projectSelectA");
+    const projectSelectB = document.getElementById("projectSelectB");
+
+    const statusBanner = document.getElementById("statusBanner");
+    const statusIcon = document.getElementById("statusIcon");
+    const statusText = document.getElementById("statusText");
+
+    const syncPillBtn = document.getElementById("syncPillBtn");
+    const syncDot = document.getElementById("syncDot");
+    const syncLabel = document.getElementById("syncLabel");
+
+    const syncMiniBtn = document.getElementById("syncMiniBtn");
+    const syncMiniDot = document.getElementById("syncMiniDot");
+    const syncMiniLabel = document.getElementById("syncMiniLabel");
+
+    const criticalList = document.getElementById("criticalList");
+
+    const tabBtns = Array.from(document.querySelectorAll(".tabBtn"));
+    const formTitle = document.getElementById("formTitle");
+    const formRuleHint = document.getElementById("formRuleHint");
+
+    const materialSelect = document.getElementById("materialSelect");
+    const fromWrap = document.getElementById("fromWrap");
+    const toWrap = document.getElementById("toWrap");
+    const fromSelect = document.getElementById("fromSelect");
+    const toSelect = document.getElementById("toSelect");
+    const toReqStar = document.getElementById("toReqStar");
+    const toHint = document.getElementById("toHint");
+
+    const stockText = document.getElementById("stockText");
+    const guardrail = document.getElementById("guardrail");
+
+    const adjustSignWrap = document.getElementById("adjustSignWrap");
+    const btnAdjustMinus = document.getElementById("btnAdjustMinus");
+    const btnAdjustPlus = document.getElementById("btnAdjustPlus");
+
+    const qtyMinus = document.getElementById("qtyMinus");
+    const qtyPlus = document.getElementById("qtyPlus");
+    const qtyInput = document.getElementById("qtyInput");
+    const qtyWrap = document.getElementById("qtyWrap");
+
+    const evidenceStar = document.getElementById("evidenceStar");
+    const evidenceLabel = document.getElementById("evidenceLabel");
+    const notesInput = document.getElementById("notesInput");
+    const noteReqStar = document.getElementById("noteReqStar");
+    const noteRequiredHint = document.getElementById("noteRequiredHint");
+
+    const btnSubmit = document.getElementById("btnSubmit");
+    const btnSubmitLabel = document.getElementById("btnSubmitLabel");
+
+    const btnQuickEntrada = document.getElementById("btnQuickEntrada");
+    const btnQuickSalida = document.getElementById("btnQuickSalida");
+
+    // ===== Helpers =====
+    function isOnline() {
+      return navigator.onLine;
+    }
+
+    function setSyncState(next) {
+      syncState = next;
+      renderStatus();
+    }
+
+    function renderStatus() {
+      // Offline -> always shows pending-like banner (network)
+      const offline = !isOnline();
+
+      let mode = syncState;
+      if (offline && mode === "OK") mode = "PENDING";
+
+      // Pills
+      const pill = {
+        OK: { dot: "bg-emerald-400", text: "OK",   banner: "bg-emerald-500", icon: "fa-circle-check", msg: "Todo sincronizado" },
+        PENDING: { dot: "bg-amber-400", text: "Pendiente", banner: "bg-amber-500", icon: "fa-wifi", msg: offline ? "Sin conexión • Guardando local (Pendiente de red)" : "Pendiente de sincronización" },
+        ERROR: { dot: "bg-red-500", text: "Error", banner: "bg-red-500", icon: "fa-triangle-exclamation", msg: "Error de escritura • Requiere revisión / reintento" }
+      }[mode];
+
+      syncDot.className = `inline-block w-2 h-2 rounded-full ${pill.dot}`;
+      syncLabel.textContent = pill.text;
+
+      syncMiniDot.className = `inline-block w-2 h-2 rounded-full ${pill.dot}`;
+      syncMiniLabel.textContent = pill.text;
+
+      statusBanner.className = `px-4 py-2 text-xs flex items-center justify-center gap-2 shadow-md z-10 ${pill.banner} text-white`;
+      statusIcon.className = `fa-solid ${pill.icon}`;
+      statusText.textContent = pill.msg;
+
+      // Toggle behavior for demo: click pills cycles state
+      syncPillBtn.title = "Demo: click para cambiar estado (OK/Pendiente/Error)";
+      syncMiniBtn.title = "Demo: click para cambiar estado (OK/Pendiente/Error)";
+    }
+
+    function populateProjects() {
+      const opts = PROJECTS.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+      projectSelectA.innerHTML = opts;
+      projectSelectB.innerHTML = opts;
+
+      projectSelectA.value = currentProjectId;
+      projectSelectB.value = currentProjectId;
+    }
+
+    function getLocations(projectId) {
+      return LOCATIONS[projectId] || [];
+    }
+
+    function populateMaterials() {
+      materialSelect.innerHTML = MATERIALS.map(m => `<option value="${m.sku}">${m.name} • ${m.unit} (${m.sku})</option>`).join("");
+    }
+
+    function populateLocationsSelects() {
+      const locs = getLocations(currentProjectId);
+
+      const optionHtml = locs.map(l => `<option value="${l.id}">${l.name}</option>`).join("");
+      fromSelect.innerHTML = `<option value="">Selecciona...</option>${optionHtml}`;
+      toSelect.innerHTML   = `<option value="">Selecciona...</option>${optionHtml}`;
+
+      // default picks
+      // In most projects, select Bodega as default origin/destination
+      const bodega = locs.find(l => l.type === "BODEGA");
+      if (bodega) {
+        fromSelect.value = bodega.id;
+        toSelect.value = bodega.id;
+      }
+    }
+
+    function getStock(projectId, locationId, sku) {
+      return (STOCK?.[projectId]?.[locationId]?.[sku] ?? 0);
+    }
+
+    function renderCriticalList() {
+      const locs = getLocations(currentProjectId);
+      const bodega = locs.find(l => l.type === "BODEGA")?.id || locs[0]?.id;
+      if (!bodega) {
+        criticalList.innerHTML = `<div class="text-sm text-slate-600">No hay ubicaciones (demo).</div>`;
+        return;
+      }
+
+      // sort materials by (qty - min) ascending from bodega as "crítico"
+      const ranked = MATERIALS.map(m => {
+        const qty = getStock(currentProjectId, bodega, m.sku);
+        return { ...m, qty, diff: qty - m.min };
+      }).sort((a,b) => a.diff - b.diff);
+
+      const top = ranked.slice(0, 3);
+
+      const cards = top.map(item => {
+        const low = item.qty < item.min;
+        const borderColor = low ? "border-red-500" : "border-green-500";
+        const qtyColor = low ? "text-red-600" : "text-slate-700";
+        const badge = low
+          ? `<span class="text-[10px] font-bold text-red-400 bg-red-50 px-2 py-0.5 rounded-full mt-1 inline-block">Min: ${item.min}</span>`
+          : `<span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full mt-1 inline-block">OK</span>`;
+
+        return `
+          <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 ${borderColor} mb-3 relative overflow-hidden">
+            <div class="flex justify-between items-start relative z-10">
+              <div class="min-w-0 pr-3">
+                <h4 class="font-bold text-slate-800 text-sm">${item.name}</h4>
+                <p class="text-xs text-slate-500 mt-0.5">${item.unit} • ${item.sku}</p>
+              </div>
+              <div class="text-right">
+                <span class="block text-2xl font-bold ${qtyColor} leading-none">${item.qty}</span>
+                ${badge}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      criticalList.innerHTML = cards;
+    }
+
+    function setMovementType(type) {
+      movementType = type;
+
+      // Tabs UI
+      tabBtns.forEach(btn => {
+        const isActive = btn.dataset.type === type;
+        btn.className = isActive
+          ? "tabBtn text-[10px] font-extrabold uppercase py-2 rounded-lg bg-blue-50 text-blue-700"
+          : "tabBtn text-[10px] font-extrabold uppercase py-2 rounded-lg hover:bg-slate-100 text-slate-700";
+      });
+
+      // Title + hints
+      const titles = {
+        IN: "Nueva Entrada",
+        OUT: "Nueva Salida",
+        TRANSFER: "Nuevo Traspaso",
+        RETURN: "Nueva Devolución",
+        ADJUST: "Nuevo Ajuste"
+      };
+
+      const rules = {
+        IN: "IN: solo Destino (Origen = vacío)",
+        OUT: "OUT: solo Origen (Destino = vacío) • Consumo final",
+        TRANSFER: "TRANSFER: Origen + Destino (distintos)",
+        RETURN: "RETURN: Origen + Destino",
+        ADJUST: "ADJUST: Origen + Nota obligatoria (+/-)"
+      };
+
+      formTitle.textContent = titles[type];
+      formRuleHint.textContent = rules[type];
+      btnSubmitLabel.textContent = `Registrar ${titles[type].replace("Nueva ", "").replace("Nuevo ", "")}`;
+
+      // Show/Hide fields by semantic rules
+      const showFrom = (type === "OUT" || type === "TRANSFER" || type === "RETURN" || type === "ADJUST");
+      const showTo   = (type === "IN" || type === "TRANSFER" || type === "RETURN");
+
+      fromWrap.classList.toggle("hidden", !showFrom);
+      toWrap.classList.toggle("hidden", !showTo);
+
+      // Destination required star (only when shown)
+      toReqStar.className = showTo ? "text-red-500" : "hidden";
+
+      // Adjust controls
+      adjustSignWrap.classList.toggle("hidden", type !== "ADJUST");
+      noteRequiredHint.classList.toggle("hidden", type !== "ADJUST");
+      noteReqStar.textContent = (type === "ADJUST") ? "*" : "(opcional)";
+      noteReqStar.className = (type === "ADJUST") ? "text-red-500" : "text-slate-300";
+
+      // Evidence: recommend for ADJUST and for OUT if desired; for demo:
+      if (type === "ADJUST") {
+        evidenceStar.textContent = "* recomendado";
+        evidenceStar.className = "text-orange-600";
+        evidenceLabel.textContent = "Adjuntar Evidencia (recomendado)";
+      } else {
+        evidenceStar.textContent = "(opcional)";
+        evidenceStar.className = "text-slate-300";
+        evidenceLabel.textContent = "Adjuntar Foto";
+      }
+
+      // Reset guardrail
+      guardrail.classList.add("hidden");
+      qtyWrap.classList.remove("border-red-400");
+      qtyWrap.classList.add("border-slate-300");
+
+      // Update stock display
+      updateStockInfoAndGuardrail();
+    }
+
+    function updateStockInfoAndGuardrail() {
+      const sku = materialSelect.value;
+      const qty = Math.max(1, parseInt(qtyInput.value || "1", 10));
+
+      // Determine "stock relevant location"
+      let relevantLocationId = null;
+      let relevantLabel = "";
+
+      if (movementType === "IN") {
+        // For IN, stock in destination not needed for guardrail; show info on destination after selection
+        const toId = toSelect.value;
+        if (toId) {
+          relevantLocationId = toId;
+          relevantLabel = "Destino";
+        }
+      } else if (movementType === "OUT" || movementType === "TRANSFER" || movementType === "RETURN" || movementType === "ADJUST") {
+        const fromId = fromSelect.value;
+        if (fromId) {
+          relevantLocationId = fromId;
+          relevantLabel = "Origen";
+        }
+      }
+
+      if (!relevantLocationId) {
+        stockText.textContent = "Selecciona un movimiento y ubicación para ver stock.";
+        guardrail.classList.add("hidden");
+        qtyWrap.classList.remove("border-red-400");
+        qtyWrap.classList.add("border-slate-300");
+        return;
+      }
+
+      const stock = getStock(currentProjectId, relevantLocationId, sku);
+      const mat = MATERIALS.find(m => m.sku === sku);
+      stockText.textContent = `Stock actual (${relevantLabel}): ${stock} ${mat?.unit || ""}`;
+
+      // Guardrail applies when we are removing from ORIGIN:
+      const needsGuardrail = (movementType === "OUT" || movementType === "TRANSFER" || movementType === "RETURN" || movementType === "ADJUST");
+      if (needsGuardrail) {
+        // For ADJUST: if increasing (+) then no guardrail; if decreasing (-) guardrail
+        const effectiveNeeds = (movementType !== "ADJUST") || (adjustSign === -1);
+
+        if (effectiveNeeds && qty > stock) {
+          guardrail.classList.remove("hidden");
+          qtyWrap.classList.add("border-red-400");
+          qtyWrap.classList.remove("border-slate-300");
+        } else {
+          guardrail.classList.add("hidden");
+          qtyWrap.classList.remove("border-red-400");
+          qtyWrap.classList.add("border-slate-300");
+        }
+      } else {
+        guardrail.classList.add("hidden");
+        qtyWrap.classList.remove("border-red-400");
+        qtyWrap.classList.add("border-slate-300");
+      }
+    }
+
+    function cycleSyncState() {
+      // OK -> PENDING -> ERROR -> OK
+      const order = ["OK", "PENDING", "ERROR"];
+      const idx = order.indexOf(syncState);
+      const next = order[(idx + 1) % order.length];
+      setSyncState(next);
+    }
+
+    function validateSemantic() {
+      const sku = materialSelect.value;
+      const qty = Math.max(1, parseInt(qtyInput.value || "1", 10));
+      const fromId = fromSelect.value;
+      const toId = toSelect.value;
+      const note = (notesInput.value || "").trim();
+
+      // Semantics
+      if (movementType === "IN") {
+        if (!toId) return { ok: false, msg: "Entrada requiere Destino." };
+        // origin must be empty in real system; here we just ignore
+      }
+      if (movementType === "OUT") {
+        if (!fromId) return { ok: false, msg: "Salida requiere Origen." };
+        // to must be null in real system
+      }
+      if (movementType === "TRANSFER") {
+        if (!fromId || !toId) return { ok: false, msg: "Traspaso requiere Origen y Destino." };
+        if (fromId === toId) return { ok: false, msg: "Origen y Destino deben ser distintos." };
+      }
+      if (movementType === "RETURN") {
+        if (!fromId || !toId) return { ok: false, msg: "Devolución requiere Origen y Destino." };
+        if (fromId === toId) return { ok: false, msg: "Origen y Destino deben ser distintos." };
+      }
+      if (movementType === "ADJUST") {
+        if (!fromId) return { ok: false, msg: "Ajuste requiere Origen." };
+        if (!note) return { ok: false, msg: "Ajuste requiere Nota obligatoria." };
+      }
+
+      return { ok: true, sku, qty, fromId, toId, note };
+    }
+
+    function simulateSubmit() {
+      const v = validateSemantic();
+      if (!v.ok) {
+        // show quick feedback
+        btnSubmit.classList.remove("bg-slate-900", "hover:bg-slate-800");
+        btnSubmit.classList.add("bg-red-600");
+        setTimeout(() => {
+          btnSubmit.classList.remove("bg-red-600");
+          btnSubmit.classList.add("bg-slate-900", "hover:bg-slate-800");
+        }, 600);
+
+        document.getElementById("submitFeedback").textContent = "❌ " + v.msg;
+        return;
+      }
+
+      // “Guardar”
+      const offline = !isOnline();
+      const message = offline
+        ? "✅ Guardado local (Pendiente de red) ⏳"
+        : "✅ Movimiento guardado (demo)";
+
+      document.getElementById("submitFeedback").textContent = message;
+
+      // For demo: if OUT/TRANSFER/RETURN/ADJUST (-) reduce stock in ORIGIN;
+      // IN adds stock to DESTINATION; TRANSFER/RETURN also add to destination.
+      const sku = v.sku;
+      const qty = v.qty;
+
+      // Ensure containers exist
+      STOCK[currentProjectId] = STOCK[currentProjectId] || {};
+      const ensureLoc = (locId) => {
+        STOCK[currentProjectId][locId] = STOCK[currentProjectId][locId] || {};
+        STOCK[currentProjectId][locId][sku] = STOCK[currentProjectId][locId][sku] ?? 0;
+      };
+
+      if (movementType === "IN") {
+        ensureLoc(v.toId);
+        STOCK[currentProjectId][v.toId][sku] += qty;
+      }
+
+      if (movementType === "OUT") {
+        ensureLoc(v.fromId);
+        STOCK[currentProjectId][v.fromId][sku] -= qty;
+      }
+
+      if (movementType === "TRANSFER" || movementType === "RETURN") {
+        ensureLoc(v.fromId);
+        ensureLoc(v.toId);
+        STOCK[currentProjectId][v.fromId][sku] -= qty;
+        STOCK[currentProjectId][v.toId][sku] += qty;
+      }
+
+      if (movementType === "ADJUST") {
+        ensureLoc(v.fromId);
+        STOCK[currentProjectId][v.fromId][sku] += (adjustSign * qty);
+      }
+
+      // Re-render
+      renderCriticalList();
+      updateStockInfoAndGuardrail();
+
+      // Reset qty lightly
+      qtyInput.value = 1;
+
+      // For demo: if offline, auto set pending; if online keep ok
+      if (offline) setSyncState("PENDING");
+      else setSyncState("OK");
+    }
+
+    // ===== Events =====
+    projectSelectA.addEventListener("change", (e) => {
+      currentProjectId = e.target.value;
+      projectSelectB.value = currentProjectId;
+      populateLocationsSelects();
+      renderCriticalList();
+      updateStockInfoAndGuardrail();
+    });
+
+    projectSelectB.addEventListener("change", (e) => {
+      currentProjectId = e.target.value;
+      projectSelectA.value = currentProjectId;
+      populateLocationsSelects();
+      renderCriticalList();
+      updateStockInfoAndGuardrail();
+    });
+
+    tabBtns.forEach(btn => btn.addEventListener("click", () => setMovementType(btn.dataset.type)));
+
+    materialSelect.addEventListener("change", updateStockInfoAndGuardrail);
+    fromSelect.addEventListener("change", updateStockInfoAndGuardrail);
+    toSelect.addEventListener("change", updateStockInfoAndGuardrail);
+
+    qtyMinus.addEventListener("click", () => {
+      const v = Math.max(1, parseInt(qtyInput.value || "1", 10) - 1);
+      qtyInput.value = v;
+      updateStockInfoAndGuardrail();
+    });
+
+    qtyPlus.addEventListener("click", () => {
+      const v = Math.max(1, parseInt(qtyInput.value || "1", 10) + 1);
+      qtyInput.value = v;
+      updateStockInfoAndGuardrail();
+    });
+
+    qtyInput.addEventListener("input", updateStockInfoAndGuardrail);
+
+    btnAdjustMinus.addEventListener("click", () => {
+      adjustSign = -1;
+      btnAdjustMinus.classList.add("bg-slate-900", "text-white");
+      btnAdjustPlus.classList.remove("bg-slate-900", "text-white");
+      updateStockInfoAndGuardrail();
+    });
+
+    btnAdjustPlus.addEventListener("click", () => {
+      adjustSign = +1;
+      btnAdjustPlus.classList.add("bg-slate-900", "text-white");
+      btnAdjustMinus.classList.remove("bg-slate-900", "text-white");
+      updateStockInfoAndGuardrail();
+    });
+
+    btnSubmit.addEventListener("click", simulateSubmit);
+
+    // Demo: clicking pills cycles state
+    syncPillBtn.addEventListener("click", cycleSyncState);
+    syncMiniBtn.addEventListener("click", cycleSyncState);
+
+    // Quick actions set tab
+    btnQuickEntrada.addEventListener("click", () => setMovementType("IN"));
+    btnQuickSalida.addEventListener("click", () => setMovementType("OUT"));
+
+    // Online/offline listeners
+    window.addEventListener("online", renderStatus);
+    window.addEventListener("offline", renderStatus);
+
+    // ===== Init =====
+    populateProjects();
+    populateMaterials();
+    populateLocationsSelects();
+    renderCriticalList();
+
+    // Default tab
+    setMovementType("IN");
+
+    // Default adjust sign style
+    btnAdjustMinus.classList.add("bg-slate-900", "text-white");
+    btnAdjustPlus.classList.remove("bg-slate-900", "text-white");
+
+    // Default sync
+    renderStatus();
+  </script>
+</body>
+</html>
